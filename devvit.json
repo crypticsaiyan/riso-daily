@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "riso-daily",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "entry": "splash.html",
+        "height": "tall"
+      },
+      "game": {
+        "entry": "game.html"
+      },
+      "shop": {
+        "entry": "shop.html"
+      },
+      "leaderboard": {
+        "entry": "leaderboard.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Riso: post today's daily",
+        "description": "Post today's print if it is not up yet",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-daily"
+      },
+      {
+        "label": "Riso: post a practice print",
+        "description": "A random print outside the daily",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-practice"
+      },
+      {
+        "label": "Riso: feature top community print",
+        "description": "Make the best-voted print from this week today's daily",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/feature-print"
+      }
+    ]
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install"
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "scheduler": {
+    "tasks": {
+      "daily-riso": {
+        "endpoint": "/internal/scheduler/daily",
+        "cron": "1 0 * * *"
+      }
+    }
+  },
+  "permissions": {
+    "redis": true,
+    "reddit": {
+      "enable": true,
+      "asUser": [
+        "SUBMIT_POST",
+        "SUBMIT_COMMENT",
+        "SUBSCRIBE_TO_SUBREDDIT"
+      ]
+    },
+    "media": true
+  },
+  "settings": {
+    "subreddit": {
+      "awardFlair": {
+        "type": "boolean",
+        "label": "Give players Riso user flair for streaks",
+        "defaultValue": true
+      }
+    }
+  },
+  "dev": {
+    "subreddit": "riso_daily_dev"
+  },
+  "marketingAssets": {
+    "icon": "assets/icon.png"
+  }
+}
