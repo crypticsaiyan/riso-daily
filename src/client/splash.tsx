@@ -18,7 +18,7 @@ const headingFor = (p: RisoPost) => {
   return p.kind === 'print' ? 'Community print' : 'Practice print';
 };
 
-const TITLES = { game: 'Riso', shop: 'Riso Print Shop', leaderboard: 'Riso Leaderboard' };
+const TITLES = { game: 'Riso', shop: 'Riso Print Shop', leaderboard: 'Riso Leaderboard', help: 'Riso Help' };
 
 /**
  * Inline feed card. Tap only and fixed height: nothing here scrolls, drags, or captures the
@@ -71,7 +71,7 @@ export const Splash = ({ post }: { post: RisoPost | null }) => {
         <div className="foot">
           <span>
             {solves > 0 ? `${solves.toLocaleString()} printed` : 'Be the first'}
-            <span className="wide-only"> · par {p.puzzle.par}</span>
+            <span className="wide-only"> · goal {p.puzzle.par}</span>
           </span>
           {streak > 0 ? (
             <span className="streak" aria-label={`${streak} day streak`}>
@@ -81,6 +81,9 @@ export const Splash = ({ post }: { post: RisoPost | null }) => {
           ) : null}
           <button type="button" className="icon-button push" aria-label="Leaderboard" onClick={(e) => open(e, 'leaderboard')}>
             <Icon name="trophy" />
+          </button>
+          <button type="button" className="icon-button" aria-label="Help" onClick={(e) => open(e, 'help')}>
+            <Icon name="help" />
           </button>
           <button type="button" className="link" onClick={(e) => open(e, 'shop')}>
             Design one

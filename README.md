@@ -18,18 +18,22 @@ Keyboard: `1`-`6` select a stencil, `R` turns, `F` flips, `Backspace` takes it o
 ## The daily loop
 
 - A new numbered print posts at 00:01 UTC. Monday is gentle and the week ramps up to the Sunday special, a 7x7 with six stencils.
-- Par is the fewest moves the generator knows. Every move counts: placing, turning, flipping, lifting.
+- Each print has a goal: the fewest moves the generator knows. Every move counts: placing, turning, flipping, lifting.
 - Solving dailies on consecutive days builds a streak. Streaks and solve counts earn user flair: Apprentice, Printer, Master Printer (moderators can switch flair off in the app settings).
 - The generator skips any print whose colours are too alike, checked for normal, red-blind, green-blind and blue-blind vision.
-- The result card shows your moves against par, a histogram of the whole subreddit's moves, the fastest printers, and buttons to share your result as a comment or join the subreddit.
+- The result card shows your moves against the goal, a histogram of the whole subreddit's moves, the fastest printers, and buttons to share your result as a comment or join the subreddit.
 
 ## The leaderboard
 
 - **Daily:** fewest moves on this print, ties broken by time.
-- **Week:** points from each daily. Par is worth 10, every move better adds one (up to 15), every extra move costs one (down to 1). Only today's and yesterday's dailies count, and only a first solve.
+- **Week:** points from each daily. Matching the goal is worth 10, every move better adds one (up to 15), every extra move costs one (down to 1). Only today's and yesterday's dailies count, and only a first solve.
 - **Streaks:** the longest run of dailies in a row.
 
 The top ten show on each board, and players always see their own place.
+
+## Help
+
+The ? button on the feed card and in the game opens How to, Rules and FAQ pages.
 
 ## The Print Shop
 

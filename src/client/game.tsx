@@ -14,6 +14,7 @@ import { Char, Loader, Mixes } from './components/Crew';
 import type { Mood } from './components/Crew';
 import { GuideHand, Icon } from './components/Icon';
 import { GrainDefs, Print, Wordmark } from './components/Ink';
+import { Help } from './components/Help';
 import { Leaderboard } from './components/Leaderboard';
 import { Result } from './components/Result';
 import { SoundButton } from './components/SoundButton';
@@ -60,9 +61,9 @@ const Confetti = () => (
   </div>
 );
 
-type PlayProps = { post: RisoPost; paused: boolean; onBoard: () => void; onDone: (done: Done) => void; onLoggedOut: () => void };
+type PlayProps = { post: RisoPost; paused: boolean; onBoard: () => void; onHelp: () => void; onDone: (done: Done) => void; onLoggedOut: () => void };
 
-const Play = ({ post, paused, onBoard, onDone, onLoggedOut }: PlayProps) => {
+const Play = ({ post, paused, onBoard, onHelp, onDone, onLoggedOut }: PlayProps) => {
   const { puzzle } = post;
   const [saved] = useState(loadSaved);
   const [moves, setMoves] = useState<Move[]>(saved.moves);
@@ -171,10 +172,16 @@ const Play = ({ post, paused, onBoard, onDone, onLoggedOut }: PlayProps) => {
       <header className="top">
         <Wordmark />
         <p className="pill">
-          <strong>{moves.length}</strong> moves <span>par {puzzle.par}</span>
+          <span>
+            <strong>{moves.length}</strong> moves
+          </span>
+          <span>goal {puzzle.par}</span>
         </p>
         <button type="button" className="icon-button" aria-label="Leaderboard" onClick={onBoard}>
           <Icon name="trophy" />
+        </button>
+        <button type="button" className="icon-button" aria-label="Help" onClick={onHelp}>
+          <Icon name="help" />
         </button>
         <SoundButton />
       </header>
@@ -251,7 +258,7 @@ export const Game = ({ initial }: { initial: RisoPost | null }) => {
   const [done, setDone] = useState<Done | null>(null);
   const [loggedIn, setLoggedIn] = useState(Boolean(context.username));
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [boardOpen, setBoardOpen] = useState(false);
+  const [overlay, setOverlay] = useState<'board' | 'help' | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -272,8 +279,9 @@ export const Game = ({ initial }: { initial: RisoPost | null }) => {
   }, [initial]);
 
   const onLoggedOut = useCallback(() => setLoggedIn(false), []);
-  const openBoard = useCallback(() => setBoardOpen(true), []);
-  const closeBoard = useCallback(() => setBoardOpen(false), []);
+  const openBoard = useCallback(() => setOverlay('board'), []);
+  const openHelp = useCallback(() => setOverlay('help'), []);
+  const closeOverlay = useCallback(() => setOverlay(null), []);
 
   if (loadError) return <main className="screen center">{loadError}</main>;
   if (!post) return <Loader text="Waking the ink crew" />;
@@ -283,7 +291,7 @@ export const Game = ({ initial }: { initial: RisoPost | null }) => {
   return (
     <div className={`theme ${dayClass(post.date)}`}>
       {done ? (
-        <main className="screen scrolls" inert={boardOpen}>
+        <main className="screen scrolls" inert={overlay !== null}>
           <Result
             post={post}
             mine={done.mine}
@@ -292,6 +300,7 @@ export const Game = ({ initial }: { initial: RisoPost | null }) => {
             flair={done.flair}
             points={done.points}
             onBoard={openBoard}
+            onHelp={openHelp}
             loggedIn={loggedIn}
             onShare={() => attempt(shareResult, 'Posted to the comments', 'Could not post your comment')}
             onSubscribe={() => attempt(subscribe, "Joined. See you at tomorrow's print", 'Could not join')}
@@ -300,9 +309,10 @@ export const Game = ({ initial }: { initial: RisoPost | null }) => {
           />
         </main>
       ) : (
-        <Play post={post} paused={boardOpen} onBoard={openBoard} onDone={setDone} onLoggedOut={onLoggedOut} />
+        <Play post={post} paused={overlay !== null} onBoard={openBoard} onHelp={openHelp} onDone={setDone} onLoggedOut={onLoggedOut} />
       )}
-      {boardOpen ? <Leaderboard kind={post.kind} onClose={closeBoard} /> : null}
+      {overlay === 'board' ? <Leaderboard kind={post.kind} onClose={closeOverlay} /> : null}
+      {overlay === 'help' ? <Help start={done ? 'rules' : 'play'} onClose={closeOverlay} /> : null}
     </div>
   );
 };

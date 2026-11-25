@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
-import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import type { Board, BoardRow, LeaderboardResponse, PostKind } from '../../shared/api';
 import { fetchLeaderboard } from '../lib/api';
 import { formatTime } from '../lib/format';
 import type { Ink } from '../../shared/game/types';
 import { Char, Crew } from './Crew';
-import { Icon } from './Icon';
+import { Panel } from './Panel';
 
 type Tab = 'print' | 'week' | 'streaks';
 
@@ -27,7 +26,7 @@ const score = (tab: Tab, row: BoardRow) => {
 
 const NOTE: Record<Tab, string> = {
   print: 'Fewest moves. Ties go to the faster print.',
-  week: '10 points for par, more for beating it. Resets Monday, UTC.',
+  week: '10 points for the goal, more for beating it. Resets Monday, UTC.',
   streaks: 'Longest run of dailies in a row.',
 };
 
@@ -109,50 +108,16 @@ export const Leaderboard = ({ kind, onClose }: { kind: PostKind; onClose?: () =>
     };
   }, []);
 
-  useEffect(() => {
-    if (!onClose) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
-
-  const onTabKey = (e: ReactKeyboardEvent) => {
-    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-    if (step === 0) return;
-    const next = TABS[(TABS.indexOf(tab) + step + TABS.length) % TABS.length] ?? 'print';
-    setTab(next);
-    document.getElementById(`tab-${next}`)?.focus();
-  };
-
   return (
-    <section className="screen scrolls leaderboard" role={onClose ? 'dialog' : undefined} aria-modal={onClose ? true : undefined} aria-label="Leaderboard">
-      <header className="top">
-        <h1>Leaderboard</h1>
-        {onClose ? (
-          <button type="button" className="icon-button" aria-label="Close leaderboard" autoFocus onClick={onClose}>
-            <Icon name="close" />
-          </button>
-        ) : null}
-      </header>
-      <div className="tabs" role="tablist" aria-label="Boards" onKeyDown={onTabKey}>
-        {TABS.map((t) => (
-          <button key={t} id={`tab-${t}`} type="button" role="tab" aria-selected={tab === t} tabIndex={tab === t ? 0 : -1} aria-controls="board-panel" onClick={() => setTab(t)}>
-            {label[t]}
-          </button>
-        ))}
-      </div>
-      <div id="board-panel" className="box" role="tabpanel" aria-labelledby={`tab-${tab}`}>
-        {data ? (
-          <BoardView board={data[tab]} tab={tab} />
-        ) : (
-          <div className="empty">
-            <Crew moods={failed ? ['worry', 'worry', 'worry'] : ['joy', 'joy', 'joy']} />
-            <p role="status">{failed ? 'Could not load the leaderboard' : 'Counting prints'}</p>
-          </div>
-        )}
-      </div>
-    </section>
+    <Panel title="Leaderboard" tabs={TABS} labels={label} tab={tab} onTab={setTab} onClose={onClose}>
+      {data ? (
+        <BoardView board={data[tab]} tab={tab} />
+      ) : (
+        <div className="empty">
+          <Crew moods={failed ? ['worry', 'worry', 'worry'] : ['joy', 'joy', 'joy']} />
+          <p role="status">{failed ? 'Could not load the leaderboard' : 'Counting prints'}</p>
+        </div>
+      )}
+    </Panel>
   );
 };

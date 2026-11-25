@@ -21,6 +21,7 @@ const PATHS = {
   ink: <path d="M12 3c2 4 6 7 6 11a6 6 0 0 1-12 0c0-4 4-7 6-11z" />,
   shape: <path d="M4 4h8v8h8v8h-8v-8H4z" />,
   trophy: <path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3v1a4 4 0 0 0 4 4M17 6h4v1a4 4 0 0 1-4 4M12 15v4M8 20h8" />,
+  help: <path d="M8 8.5a4 4 0 1 1 5.6 3.7c-1.2.5-1.6 1.2-1.6 2.6M12 19.2v.1" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
   trash: <path d="M5 12h14" />,
 } satisfies Record<string, ReactNode>;

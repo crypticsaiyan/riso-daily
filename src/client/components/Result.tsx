@@ -53,11 +53,12 @@ type ResultProps = {
   onShare: () => Promise<void>;
   onSubscribe: () => Promise<void>;
   onBoard: () => void;
+  onHelp: () => void;
   onShop: (e: ReactMouseEvent) => void;
   onLogin: () => void;
 };
 
-export const Result = ({ post, mine, crowd, streak, flair, points, loggedIn, onShare, onSubscribe, onBoard, onShop, onLogin }: ResultProps) => {
+export const Result = ({ post, mine, crowd, streak, flair, points, loggedIn, onShare, onSubscribe, onBoard, onHelp, onShop, onLogin }: ResultProps) => {
   const [shared, setShared] = useState(false);
   const [joined, setJoined] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -101,7 +102,7 @@ export const Result = ({ post, mine, crowd, streak, flair, points, loggedIn, onS
             <strong>{mine.moves}</strong>moves
           </div>
           <div>
-            <strong>{diff === 0 ? 'Par' : diff > 0 ? `+${diff}` : diff}</strong>par {par}
+            <strong>{par}</strong>goal
           </div>
           <div>
             <strong>{formatTime(mine.ms)}</strong>time
@@ -112,6 +113,7 @@ export const Result = ({ post, mine, crowd, streak, flair, points, loggedIn, onS
             </div>
           ) : null}
         </div>
+        <p className="points">{diff === 0 ? 'Right on goal!' : diff < 0 ? `${-diff} under goal!` : `${diff} over goal`}</p>
         {crowd && crowd.solves > 1 ? (
           <p>
             Fewer moves than {Math.round(beatShare(crowd, mine.moves) * 100)}% of {(crowd.solves - 1).toLocaleString()} other printers
@@ -145,6 +147,9 @@ export const Result = ({ post, mine, crowd, streak, flair, points, loggedIn, onS
         <button type="button" className="board-button" onClick={onBoard}>
           <Icon name="trophy" />
           Leaderboard
+        </button>
+        <button type="button" className="help-link" onClick={onHelp}>
+          How does scoring work?
         </button>
       </div>
 

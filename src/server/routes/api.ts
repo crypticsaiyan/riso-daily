@@ -130,7 +130,7 @@ api.post('/share', async (c) => {
   const streak = await getStreak(username);
   const { par } = current.post.puzzle;
   const diff = mine.moves - par;
-  const vsPar = diff === 0 ? 'on par' : diff < 0 ? `${-diff} under par` : `${diff} over par`;
+  const vsPar = diff === 0 ? 'right on goal' : diff < 0 ? `${-diff} under goal` : `${diff} over goal`;
   const fire = current.post.kind === 'daily' && streak.current > 1 ? ` · ${streak.current} day streak` : '';
   const text = `Printed in ${mine.moves} moves (${vsPar}) in ${formatTime(mine.ms)}${fire}`;
   await reddit.submitComment({ id: current.postId, text, runAs: 'USER' });

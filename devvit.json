@@ -16,6 +16,9 @@
       },
       "leaderboard": {
         "entry": "leaderboard.html"
+      },
+      "help": {
+        "entry": "help.html"
       }
     }
   },
