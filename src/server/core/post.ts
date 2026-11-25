@@ -61,26 +61,39 @@ export const dailyPost = (date: string, puzzle: Puzzle, author: string | null): 
   };
 };
 
+export const isPostId = (id: string | undefined): id is `t3_${string}` => id?.startsWith('t3_') ?? false;
+
+const LOCK_SECONDS = 120;
+
 /**
- * Post the daily for `date` once. The hSetNX claim stops the cron and a moderator's menu
- * click from both posting the same day.
+ * Post the daily for `date` once. The counter lock stops the cron and a moderator's menu
+ * click from both posting the same day. It expires, so a crash mid-post only blocks retries
+ * for two minutes. `postId` is null while another request is still posting.
  */
 export const ensureDaily = async (date: string, puzzle?: Puzzle, author: string | null = null) => {
-  const existing = await redis.hGet(keys.dailies, date);
+  const posted = async () => {
+    const id = await redis.hGet(keys.dailies, date);
+    return isPostId(id) ? id : null;
+  };
+  const existing = await posted();
   if (existing) return { postId: existing, created: false };
-  const claimed = await redis.hSetNX(keys.dailies, date, 'pending');
-  if (!claimed) return { postId: (await redis.hGet(keys.dailies, date)) ?? '', created: false };
+  const lock = keys.dailyLock(date);
+  const holders = await redis.incrBy(lock, 1);
+  if (holders === 1) await redis.expire(lock, LOCK_SECONDS);
+  if (holders > 1) {
+    // Covers a crash between taking the lock and setting its expiry.
+    if (!((await redis.expireTime(lock)) > 0)) await redis.expire(lock, LOCK_SECONDS);
+    return { postId: await posted(), created: false };
+  }
   try {
     const post = await submitRisoPost(dailyPost(date, puzzle ?? generateDaily(date), author));
     await redis.hSet(keys.dailies, { [date]: post.id });
     return { postId: post.id, created: true };
   } catch (error) {
-    await redis.hDel(keys.dailies, [date]);
+    await redis.del(lock);
     throw error;
   }
 };
-
-export const isPostId = (id: string): id is `t3_${string}` => id.startsWith('t3_');
 
 export const todayKey = () => dateKey(new Date());
 

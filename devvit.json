@@ -59,7 +59,7 @@
     "tasks": {
       "daily-riso": {
         "endpoint": "/internal/scheduler/daily",
-        "cron": "1 0 * * *"
+        "cron": "1,11,21 0 * * *"
       }
     }
   },

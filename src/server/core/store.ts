@@ -4,6 +4,7 @@ import type { CrowdStats, SolveRecord, Streak } from '../../shared/api';
 /**
  * Redis layout (each subreddit install has its own namespace):
  *   riso:dailies            hash  date -> postId
+ *   riso:daily-lock:{date}  counter, held while a daily is being posted
  *   riso:solves:{postId}    hash  username -> SolveRecord json
  *   riso:hist:{postId}      hash  moves -> players
  *   riso:top:{postId}       zset  username scored by moves then time
@@ -15,6 +16,7 @@ import type { CrowdStats, SolveRecord, Streak } from '../../shared/api';
  */
 export const keys = {
   dailies: 'riso:dailies',
+  dailyLock: (date: string) => `riso:daily-lock:${date}`,
   solves: (postId: string) => `riso:solves:${postId}`,
   hist: (postId: string) => `riso:hist:${postId}`,
   top: (postId: string) => `riso:top:${postId}`,

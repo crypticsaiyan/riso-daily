@@ -16,6 +16,7 @@ const failed = (c: HonoContext, what: string, error: unknown) => {
 menu.post('/post-daily', async (c) => {
   try {
     const { postId, created } = await ensureDaily(todayKey());
+    if (!postId) return c.json<UiResponse>({ showToast: "Today's Riso is being posted, try again in two minutes" });
     return c.json<UiResponse>({
       showToast: created ? "Today's Riso is up" : "Today's Riso was already posted",
       navigateTo: postUrl(postId),
@@ -37,7 +38,7 @@ menu.post('/post-practice', async (c) => {
 menu.post('/feature-print', async (c) => {
   try {
     const result = await featureCommunityPrint(todayKey(), 0);
-    if (!result) {
+    if (!result?.postId) {
       return c.json<UiResponse>({
         showToast: "No unused community print this week, or today's daily is already up",
       });
