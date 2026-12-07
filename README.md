@@ -1,6 +1,12 @@
 # Riso
 
-A daily print puzzle for Reddit, built on Devvit Web.
+[![CI](https://github.com/crypticsaiyan/riso-daily/actions/workflows/ci.yaml/badge.svg)](https://github.com/crypticsaiyan/riso-daily/actions/workflows/ci.yaml)
+
+A daily print puzzle for Reddit, built on Devvit Web for Reddit's Game of the Day hackathon.
+
+**Play:** [r/RisoDaily](https://www.reddit.com/r/RisoDaily/) · **App:** [developers.reddit.com/apps/riso-daily](https://developers.reddit.com/apps/riso-daily)
+
+![Riso: stack the ink, match the print](docs/images/cover.jpg)
 
 Every day the subreddit gets one print: a small sheet where blue, pink and yellow ink overlap into indigo, green and orange. The ink crew holds the stencils that made it, scrambled. Drag them onto the paper, turn and flip them, and stack them until your copy matches. Fewer moves is better.
 
@@ -51,6 +57,12 @@ On Saturdays, the top-voted community print from the past week becomes the daily
 
 The client sends its full move log. The server replays it with the same engine before recording a solve, so a move count always comes from a real, legal solution, and each player's first solve is the one that counts. Times come from the player's device and only break ties; impossibly fast ones are raised to a floor.
 
+## Screens
+
+| Inks mix where they overlap              | See how your sub printed                              | Design a print for your sub         |
+| ---------------------------------------- | ----------------------------------------------------- | ----------------------------------- |
+| ![Playing a print](docs/images/play.jpg) | ![Result card and leaderboard](docs/images/crowd.jpg) | ![Print Shop](docs/images/shop.jpg) |
+
 ## Development
 
 ```bash
@@ -66,3 +78,7 @@ npm run check        # types, lint, unit tests, build
 - `src/client`: React views. `splash` is the inline feed card (tap only), `game` and `shop` open in expanded mode.
 - `public/fonts`: Jersey 10 and Jersey 15, both under the SIL Open Font License (texts alongside). All other art is original and drawn in code.
 - `preview`: a dev-only harness that swaps `@devvit/web/client` for a mock so the UI runs in a normal browser.
+
+## License
+
+Code is MIT, see [LICENSE](LICENSE). The Jersey 10 and Jersey 15 fonts in `public/fonts` are under the SIL Open Font License.

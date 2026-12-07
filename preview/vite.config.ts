@@ -7,6 +7,7 @@ import { dailyNumber, dateKey } from '../src/shared/dates';
 import { difficultyForDate, generateDaily } from '../src/shared/game/generate';
 import { replay } from '../src/shared/game/engine';
 import { parseMoves } from '../src/shared/validate';
+import { dailyPoints } from '../src/shared/ranking';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
@@ -76,7 +77,7 @@ const mockApi = (): Plugin => ({
           streak: { current: 4, best: 5, lastDate: date, solved: 13, prints: 1 },
           crowd: c,
           flair: 'Printer · 4🔥',
-          points: 9,
+          points: dailyPoints(r.moves, post.puzzle.par),
         });
       }
       if (url.pathname === '/api/leaderboard') {
